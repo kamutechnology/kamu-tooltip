@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.0.0] - 2026-12-26
+
+CTG Code is now Kamu Technology. The tooltip works the same as in 1.0.0; only the names change.
+
+### Changed
+
+- **Breaking:** the package is now `@kamutechnology/tooltip` instead of `@ctgcode/tooltip`.
+- **Breaking:** the element is now `<kamu-tooltip>` instead of `<ctg-tooltip>`.
+- **Breaking:** the CSS custom properties now start with `--kamu-tooltip-` instead of `--ctg-tooltip-`.
+- **Breaking:** the exported class is now `KamuTooltip` instead of `CtgTooltip`.
+
 ## [1.0.0] - 2026-11-05
 
 ### Added
@@ -20,5 +31,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `show-delay`, `hide-delay` and `offset` attributes.
 - Theming through `--ctg-tooltip-*` CSS custom properties, plus `tooltip` and `arrow` CSS parts.
 
-[unreleased]: https://github.com/ctgcodesas/ctg-tooltip/compare/v1.0.0...HEAD
-[1.0.0]: https://github.com/ctgcodesas/ctg-tooltip/releases/tag/v1.0.0
+[unreleased]: https://github.com/kamutechnology/kamu-tooltip/compare/v2.0.0...HEAD
+[2.0.0]: https://github.com/kamutechnology/kamu-tooltip/compare/v1.0.0...v2.0.0
+[1.0.0]: https://github.com/kamutechnology/kamu-tooltip/releases/tag/v1.0.0

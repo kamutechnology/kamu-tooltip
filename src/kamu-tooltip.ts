@@ -8,7 +8,7 @@ import {
   shift,
   type Placement,
 } from '@floating-ui/dom'
-import { styles } from './ctg-tooltip.styles'
+import { styles } from './kamu-tooltip.styles'
 
 // Defaults for the attributes of the same name. The hide delay gives the
 // pointer time to travel from the trigger to the tooltip without it
@@ -35,7 +35,7 @@ function nonNegative(value: number, fallback: number) {
   return Number.isFinite(value) && value >= 0 ? value : fallback
 }
 
-export class CtgTooltip extends LitElement {
+export class KamuTooltip extends LitElement {
   static properties = {
     open: { type: Boolean, reflect: true },
     placement: { type: String, reflect: true },
@@ -278,7 +278,7 @@ export class CtgTooltip extends LitElement {
 
     // The arrow follows the trigger even when shift() moved the tooltip,
     // and sticks out by half its size on the side facing the trigger.
-    // The size is measured so it works with any --ctg-tooltip-arrow-size.
+    // The size is measured so it works with any --kamu-tooltip-arrow-size.
     const arrowData = middlewareData.arrow
     Object.assign(arrowEl.style, {
       left: arrowData?.x != null ? `${arrowData.x}px` : '',
@@ -295,7 +295,7 @@ export class CtgTooltip extends LitElement {
     const content = this.querySelector(':scope > [slot="content"]')
     if (!trigger || !content) return
 
-    if (!content.id) content.id = `ctg-tooltip-${++nextId}`
+    if (!content.id) content.id = `kamu-tooltip-${++nextId}`
     trigger.setAttribute('aria-describedby', content.id)
   }
 
@@ -310,12 +310,12 @@ export class CtgTooltip extends LitElement {
   }
 }
 
-if (!customElements.get('ctg-tooltip')) {
-  customElements.define('ctg-tooltip', CtgTooltip)
+if (!customElements.get('kamu-tooltip')) {
+  customElements.define('kamu-tooltip', KamuTooltip)
 }
 
 declare global {
   interface HTMLElementTagNameMap {
-    'ctg-tooltip': CtgTooltip
+    'kamu-tooltip': KamuTooltip
   }
 }

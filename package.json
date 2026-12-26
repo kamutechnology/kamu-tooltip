@@ -1,17 +1,17 @@
 {
-  "name": "@ctgcode/tooltip",
-  "version": "1.0.0",
+  "name": "@kamutechnology/tooltip",
+  "version": "2.0.0",
   "description": "Tooltip Web Component that works in React, Vue, Angular, Astro or plain HTML.",
   "type": "module",
   "license": "MIT",
-  "author": "CTG CODE SAS",
-  "homepage": "https://github.com/ctgcodesas/ctg-tooltip#readme",
+  "author": "Kamu Technology (https://kamutechnology.com)",
+  "homepage": "https://github.com/kamutechnology/kamu-tooltip#readme",
   "bugs": {
-    "url": "https://github.com/ctgcodesas/ctg-tooltip/issues"
+    "url": "https://github.com/kamutechnology/kamu-tooltip/issues"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/ctgcodesas/ctg-tooltip.git"
+    "url": "git+https://github.com/kamutechnology/kamu-tooltip.git"
   },
   "keywords": [
     "tooltip",
@@ -19,13 +19,13 @@
     "custom-element",
     "lit"
   ],
-  "main": "./dist/ctg-tooltip.js",
-  "module": "./dist/ctg-tooltip.js",
+  "main": "./dist/kamu-tooltip.js",
+  "module": "./dist/kamu-tooltip.js",
   "types": "./dist/index.d.ts",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
-      "import": "./dist/ctg-tooltip.js"
+      "import": "./dist/kamu-tooltip.js"
     }
   },
   "files": [

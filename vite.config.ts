@@ -5,7 +5,7 @@ export default defineConfig({
     lib: {
       entry: 'src/index.ts',
       formats: ['es'],
-      fileName: 'ctg-tooltip',
+      fileName: 'kamu-tooltip',
     },
     rollupOptions: {
       external: [/^lit/, /^@floating-ui\//],

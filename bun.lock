@@ -3,7 +3,7 @@
   "configVersion": 1,
   "workspaces": {
     "": {
-      "name": "ctg-tooltip",
+      "name": "kamu-tooltip",
       "dependencies": {
         "@floating-ui/dom": "^1.8.0",
         "lit": "^3.3.0",

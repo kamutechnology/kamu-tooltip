@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>ctg-tooltip</title>
+    <title>kamu-tooltip</title>
     <script type="module" src="/src/index.ts"></script>
     <style>
       body {
@@ -29,7 +29,7 @@
         margin-top: 2rem;
         padding: 1rem 1.5rem;
         border-radius: 0.75rem;
-        background: #0c2233;
+        background: #112033;
         color: #94a3b8;
         font-size: 0.875rem;
       }
@@ -40,17 +40,17 @@
         text-decoration: none;
       }
 
-      .footer ctg-tooltip {
-        --ctg-tooltip-background: #f6f1e7;
-        --ctg-tooltip-color: #0c2233;
-        --ctg-tooltip-width: 14rem;
-        --ctg-tooltip-padding: 1rem;
-        --ctg-tooltip-radius: 0.75rem;
-        --ctg-tooltip-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.4);
-        --ctg-tooltip-text-align: center;
-        --ctg-tooltip-arrow-size: 0.75rem;
-        --ctg-tooltip-arrow-radius: 2px;
-        --ctg-tooltip-duration: 200ms;
+      .footer kamu-tooltip {
+        --kamu-tooltip-background: #fff;
+        --kamu-tooltip-color: #112033;
+        --kamu-tooltip-width: 14rem;
+        --kamu-tooltip-padding: 1rem;
+        --kamu-tooltip-radius: 0.75rem;
+        --kamu-tooltip-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.4);
+        --kamu-tooltip-text-align: center;
+        --kamu-tooltip-arrow-size: 0.75rem;
+        --kamu-tooltip-arrow-radius: 2px;
+        --kamu-tooltip-duration: 200ms;
       }
 
       .footer svg {
@@ -73,6 +73,45 @@
         line-height: 1.375;
       }
 
+      /* The slotted content is regular page markup and `open` is reflected,
+         so it can be animated from here every time the tooltip opens. */
+      .footer path {
+        fill: #bcd6cb;
+        transform-box: fill-box;
+      }
+      .footer .stem {
+        transform-origin: 50% 100%;
+      }
+      .footer .leaf {
+        fill: #0c6b4f;
+        transform-origin: 0% 100%;
+      }
+      .footer .leaf-low {
+        transform-origin: 0% 0%;
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        .footer kamu-tooltip[open] .stem {
+          animation: grow 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.1s backwards, dim 0.45s ease 1.1s backwards;
+        }
+        .footer kamu-tooltip[open] .leaf {
+          animation: sprout 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.3s backwards;
+        }
+        .footer kamu-tooltip[open] .leaf-low {
+          animation: sprout 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.42s backwards, dim 0.45s ease 1.1s backwards;
+        }
+      }
+
+      @keyframes grow {
+        from { transform: scaleY(0); }
+      }
+      @keyframes sprout {
+        from { transform: rotate(-32deg) scale(0); }
+      }
+      @keyframes dim {
+        from { fill: #0c6b4f; }
+      }
+
       .clipped {
         overflow: hidden;
         padding: 0.5rem;
@@ -84,112 +123,100 @@
     <main>
       <p>
         Made by
-        <ctg-tooltip>
-          <a href="https://ctgcode.com">CTG Code</a>
+        <kamu-tooltip>
+          <a href="https://kamutechnology.com">Kamu Technology</a>
           <span slot="content">Get a quote</span>
-        </ctg-tooltip>
+        </kamu-tooltip>
       </p>
 
       <div class="placements">
-        <ctg-tooltip placement="top">
+        <kamu-tooltip placement="top">
           <button>top</button>
           <span slot="content">Top</span>
-        </ctg-tooltip>
-        <ctg-tooltip placement="right">
+        </kamu-tooltip>
+        <kamu-tooltip placement="right">
           <button>right</button>
           <span slot="content">Right</span>
-        </ctg-tooltip>
-        <ctg-tooltip placement="bottom">
+        </kamu-tooltip>
+        <kamu-tooltip placement="bottom">
           <button>bottom</button>
           <span slot="content">Bottom</span>
-        </ctg-tooltip>
-        <ctg-tooltip placement="left">
+        </kamu-tooltip>
+        <kamu-tooltip placement="left">
           <button>left</button>
           <span slot="content">Left</span>
-        </ctg-tooltip>
+        </kamu-tooltip>
       </div>
 
       <div class="placements">
-        <ctg-tooltip id="t-click" trigger="click">
+        <kamu-tooltip id="t-click" trigger="click">
           <button>click only</button>
           <span slot="content">Click again or outside to close</span>
-        </ctg-tooltip>
-        <ctg-tooltip id="t-all" trigger="hover focus click">
+        </kamu-tooltip>
+        <kamu-tooltip id="t-all" trigger="hover focus click">
           <button>hover + click</button>
           <span slot="content">Click to pin me</span>
-        </ctg-tooltip>
-        <ctg-tooltip id="t-link" trigger="hover focus click">
-          <a href="https://ctgcode.com">link + click</a>
+        </kamu-tooltip>
+        <kamu-tooltip id="t-link" trigger="hover focus click">
+          <a href="https://kamutechnology.com">link + click</a>
           <span slot="content">On touch: first tap shows, second navigates</span>
-        </ctg-tooltip>
-        <ctg-tooltip id="t-manual" trigger="manual">
+        </kamu-tooltip>
+        <kamu-tooltip id="t-manual" trigger="manual">
           <button onclick="this.parentElement.open = !this.parentElement.open">
             manual
           </button>
           <span slot="content">Toggled from code</span>
-        </ctg-tooltip>
+        </kamu-tooltip>
       </div>
 
       <div class="placements">
-        <ctg-tooltip id="t-slow" show-delay="500">
+        <kamu-tooltip id="t-slow" show-delay="500">
           <button>show-delay 500</button>
           <span slot="content">Waited half a second</span>
-        </ctg-tooltip>
-        <ctg-tooltip id="t-linger" hide-delay="1000">
+        </kamu-tooltip>
+        <kamu-tooltip id="t-linger" hide-delay="1000">
           <button>hide-delay 1000</button>
           <span slot="content">I stay a second after you leave</span>
-        </ctg-tooltip>
-        <ctg-tooltip id="t-far" offset="24">
+        </kamu-tooltip>
+        <kamu-tooltip id="t-far" offset="24">
           <button>offset 24</button>
           <span slot="content">Further from the trigger</span>
-        </ctg-tooltip>
+        </kamu-tooltip>
       </div>
 
       <p class="clipped">
         Inside overflow: hidden
-        <ctg-tooltip>
+        <kamu-tooltip>
           <button>clipped?</button>
           <span slot="content">Not clipped by the parent</span>
-        </ctg-tooltip>
+        </kamu-tooltip>
       </p>
 
       <footer class="footer">
         Website by
-        <ctg-tooltip id="t-themed" trigger="hover focus click">
-          <a href="https://ctgcode.com" target="_blank" rel="noopener">CTG Code</a>
+        <kamu-tooltip id="t-themed" trigger="hover focus click">
+          <a href="https://kamutechnology.com" target="_blank" rel="noopener">Kamu Technology</a>
           <div slot="content">
-            <svg viewBox="0 0 200 200" aria-hidden="true">
-              <g stroke="#0C2233" stroke-width="9" stroke-linecap="square" fill="none">
-                <path d="M46 34 L36 42 L36 92 L26 100 L36 108 L36 158 L46 166" />
-                <path d="M154 34 L164 42 L164 92 L174 100 L164 108 L164 158 L154 166" />
-              </g>
-              <g fill="#F4A24C">
-                <path d="M100 50 L107 66 L93 66 Z" />
-                <path d="M100 50 L107 66 L93 66 Z" transform="rotate(45 100 100)" />
-                <path d="M100 50 L107 66 L93 66 Z" transform="rotate(90 100 100)" />
-                <path d="M100 50 L107 66 L93 66 Z" transform="rotate(135 100 100)" />
-                <path d="M100 50 L107 66 L93 66 Z" transform="rotate(180 100 100)" />
-                <path d="M100 50 L107 66 L93 66 Z" transform="rotate(225 100 100)" />
-                <path d="M100 50 L107 66 L93 66 Z" transform="rotate(270 100 100)" />
-                <path d="M100 50 L107 66 L93 66 Z" transform="rotate(315 100 100)" />
-              </g>
-              <circle cx="100" cy="100" r="22" fill="none" stroke="#F4A24C" stroke-width="8" />
+            <svg viewBox="367 264 270 221" aria-hidden="true">
+              <path class="stem" d="M445.61,304.26v179.68c-3.16.28-6.4.41-9.7.41-37.82,0-68.5-18.07-68.5-40.36v-179.66c.6-.06,1.22-.11,1.85-.14h15.71c34.15,2.28,60.65,19.36,60.65,40.07Z" />
+              <path class="leaf" d="M635.97,264.67s-140.42-12.53-160.34,91.18c0,0,116.72,26.23,160.34-91.18Z" />
+              <path class="leaf-low" d="M636,484.1s-31.29-110.27-160.24-91.29c0,0,7.34,96.85,160.24,91.29Z" />
             </svg>
             <strong>Get a quote</strong>
-            <small>Websites and custom software</small>
+            <small>Custom software, web development and automation</small>
           </div>
-        </ctg-tooltip>
+        </kamu-tooltip>
       </footer>
     </main>
 
     <!-- Near the edges: should flip and shift to stay on screen. -->
-    <ctg-tooltip class="edge" id="edge-top" style="top: 0.5rem; left: 50%">
+    <kamu-tooltip class="edge" id="edge-top" style="top: 0.5rem; left: 50%">
       <button>flips to bottom</button>
       <span slot="content">No room above, so I flipped</span>
-    </ctg-tooltip>
-    <ctg-tooltip class="edge" id="edge-right" style="bottom: 2rem; right: 0.5rem">
+    </kamu-tooltip>
+    <kamu-tooltip class="edge" id="edge-right" style="bottom: 2rem; right: 0.5rem">
       <button>shifts left</button>
       <span slot="content">I would overflow the right edge, so I shifted</span>
-    </ctg-tooltip>
+    </kamu-tooltip>
   </body>
 </html>

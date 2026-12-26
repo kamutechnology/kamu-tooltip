@@ -1,1 +1,1 @@
-export { CtgTooltip } from './ctg-tooltip'
+export { KamuTooltip } from './kamu-tooltip'

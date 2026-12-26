@@ -1,4 +1,4 @@
-# ctg-tooltip
+# kamu-tooltip
 
 A tooltip built as a Web Component, so it works the same in React, Vue, Angular, Astro, Next or plain HTML.
 
@@ -10,24 +10,24 @@ A tooltip built as a Web Component, so it works the same in React, Vue, Angular,
 ## Installation
 
 ```bash
-npm install @ctgcode/tooltip
+npm install @kamutechnology/tooltip
 # or
-bun add @ctgcode/tooltip
+bun add @kamutechnology/tooltip
 ```
 
 ## Usage
 
-Import the package once, anywhere in your app. That registers the `<ctg-tooltip>` element, which you can then use like any HTML tag.
+Import the package once, anywhere in your app. That registers the `<kamu-tooltip>` element, which you can then use like any HTML tag.
 
 ```html
 <script type="module">
-  import '@ctgcode/tooltip'
+  import '@kamutechnology/tooltip'
 </script>
 
-<ctg-tooltip>
-  <a href="https://ctgcode.com">CTG Code</a>
+<kamu-tooltip>
+  <a href="https://kamutechnology.com">Kamu Technology</a>
   <span slot="content">Get a quote</span>
-</ctg-tooltip>
+</kamu-tooltip>
 ```
 
 The first child is the trigger. The element with `slot="content"` is what the tooltip shows. Keep it short: screen readers read it as plain text when the trigger gets focus.
@@ -35,7 +35,7 @@ The first child is the trigger. The element with `slot="content"` is what the to
 ### Without a bundler
 
 ```html
-<script type="module" src="https://esm.sh/@ctgcode/tooltip"></script>
+<script type="module" src="https://esm.sh/@kamutechnology/tooltip"></script>
 ```
 
 ### Astro
@@ -43,13 +43,13 @@ The first child is the trigger. The element with `slot="content"` is what the to
 Import it in a `<script>` tag. Astro bundles it and runs it in the browser.
 
 ```astro
-<ctg-tooltip>
-  <a href="https://ctgcode.com">CTG Code</a>
+<kamu-tooltip>
+  <a href="https://kamutechnology.com">Kamu Technology</a>
   <span slot="content">Get a quote</span>
-</ctg-tooltip>
+</kamu-tooltip>
 
 <script>
-  import '@ctgcode/tooltip'
+  import '@kamutechnology/tooltip'
 </script>
 ```
 
@@ -58,14 +58,14 @@ Import it in a `<script>` tag. Astro bundles it and runs it in the browser.
 React 19 supports custom elements directly.
 
 ```jsx
-import '@ctgcode/tooltip'
+import '@kamutechnology/tooltip'
 
 export function Credits() {
   return (
-    <ctg-tooltip placement="bottom">
-      <a href="https://ctgcode.com">CTG Code</a>
+    <kamu-tooltip placement="bottom">
+      <a href="https://kamutechnology.com">Kamu Technology</a>
       <span slot="content">Get a quote</span>
-    </ctg-tooltip>
+    </kamu-tooltip>
   )
 }
 ```
@@ -73,15 +73,15 @@ export function Credits() {
 With TypeScript, declare the element once so JSX accepts it:
 
 ```ts
-// ctg-tooltip.d.ts
-import type { CtgTooltip } from '@ctgcode/tooltip'
+// kamu-tooltip.d.ts
+import type { KamuTooltip } from '@kamutechnology/tooltip'
 import type { DetailedHTMLProps, HTMLAttributes } from 'react'
 
 declare module 'react' {
   namespace JSX {
     interface IntrinsicElements {
-      'ctg-tooltip': DetailedHTMLProps<HTMLAttributes<CtgTooltip>, CtgTooltip> &
-        Partial<Pick<CtgTooltip, 'open' | 'placement' | 'trigger' | 'offset'>> & {
+      'kamu-tooltip': DetailedHTMLProps<HTMLAttributes<KamuTooltip>, KamuTooltip> &
+        Partial<Pick<KamuTooltip, 'open' | 'placement' | 'trigger' | 'offset'>> & {
           'show-delay'?: number
           'hide-delay'?: number
         }
@@ -103,14 +103,14 @@ import { useEffect } from 'react'
 
 export function Credits() {
   useEffect(() => {
-    import('@ctgcode/tooltip')
+    import('@kamutechnology/tooltip')
   }, [])
 
   return (
-    <ctg-tooltip>
-      <a href="https://ctgcode.com">CTG Code</a>
+    <kamu-tooltip>
+      <a href="https://kamutechnology.com">Kamu Technology</a>
       <span slot="content">Get a quote</span>
-    </ctg-tooltip>
+    </kamu-tooltip>
   )
 }
 ```
@@ -119,7 +119,7 @@ The server renders the tag as is and the tooltip starts working once the script 
 
 ### Vue
 
-Tell Vue that tags starting with `ctg-` are custom elements, so it doesn't try to resolve them as Vue components:
+Tell Vue that tags starting with `kamu-` are custom elements, so it doesn't try to resolve them as Vue components:
 
 ```js
 // vite.config.js
@@ -131,7 +131,7 @@ export default defineConfig({
     vue({
       template: {
         compilerOptions: {
-          isCustomElement: (tag) => tag.startsWith('ctg-'),
+          isCustomElement: (tag) => tag.startsWith('kamu-'),
         },
       },
     }),
@@ -143,18 +143,18 @@ Then import it and use it in any template:
 
 ```vue
 <script setup>
-import '@ctgcode/tooltip'
+import '@kamutechnology/tooltip'
 </script>
 
 <template>
-  <ctg-tooltip placement="bottom">
-    <a href="https://ctgcode.com">CTG Code</a>
+  <kamu-tooltip placement="bottom">
+    <a href="https://kamutechnology.com">Kamu Technology</a>
     <span slot="content">Get a quote</span>
-  </ctg-tooltip>
+  </kamu-tooltip>
 </template>
 ```
 
-With Nuxt, set the same option under `vue.compilerOptions.isCustomElement` in `nuxt.config.ts` and import the package from a client-only plugin (`plugins/ctg-tooltip.client.ts`).
+With Nuxt, set the same option under `vue.compilerOptions.isCustomElement` in `nuxt.config.ts` and import the package from a client-only plugin (`plugins/kamu-tooltip.client.ts`).
 
 ### Angular
 
@@ -162,16 +162,16 @@ Add `CUSTOM_ELEMENTS_SCHEMA` to the component that uses the tag:
 
 ```ts
 import { Component, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core'
-import '@ctgcode/tooltip'
+import '@kamutechnology/tooltip'
 
 @Component({
   selector: 'app-credits',
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   template: `
-    <ctg-tooltip placement="bottom">
-      <a href="https://ctgcode.com">CTG Code</a>
+    <kamu-tooltip placement="bottom">
+      <a href="https://kamutechnology.com">Kamu Technology</a>
       <span slot="content">Get a quote</span>
-    </ctg-tooltip>
+    </kamu-tooltip>
   `,
 })
 export class CreditsComponent {}
@@ -185,7 +185,7 @@ Properties can be bound as usual, for example `[open]="isOpen"` or `[showDelay]=
 
 | Attribute    | Property    | Default         | Description |
 | ------------ | ----------- | --------------- | ----------- |
-| `open`       | `open`      | `false`         | Whether the tooltip is visible. Reflected, so it can be styled with `ctg-tooltip[open]`. |
+| `open`       | `open`      | `false`         | Whether the tooltip is visible. Reflected, so it can be styled with `kamu-tooltip[open]`. |
 | `placement`  | `placement` | `'top'`         | Preferred side: `top`, `right`, `bottom` or `left`, optionally with `-start` or `-end` (e.g. `bottom-start`). It flips to the other side when there's no room. |
 | `trigger`    | `trigger`   | `'hover focus'` | Space-separated list of `hover`, `focus` and `click`. `manual` disables all of them so you control `open` yourself. |
 | `show-delay` | `showDelay` | `0`             | Milliseconds before showing on hover. |
@@ -212,29 +212,29 @@ With `click` in `trigger`, a click pins the tooltip open until the next click on
 
 Set them on the element or on any ancestor. Setting them on a container applies them to every tooltip inside it.
 
-| Property                     | Default          |
-| ---------------------------- | ---------------- |
-| `--ctg-tooltip-background`   | `#1f2937`        |
-| `--ctg-tooltip-color`        | `#fff`           |
-| `--ctg-tooltip-width`        | `max-content`    |
-| `--ctg-tooltip-max-width`    | `16rem`          |
-| `--ctg-tooltip-padding`      | `0.5rem 0.75rem` |
-| `--ctg-tooltip-radius`       | `0.5rem`         |
-| `--ctg-tooltip-shadow`       | `none`           |
-| `--ctg-tooltip-font-size`    | `0.875rem`       |
-| `--ctg-tooltip-line-height`  | `1.4`            |
-| `--ctg-tooltip-text-align`   | `start`          |
-| `--ctg-tooltip-arrow-size`   | `0.5rem`         |
-| `--ctg-tooltip-arrow-radius` | `0`              |
-| `--ctg-tooltip-duration`     | `150ms`          |
-| `--ctg-tooltip-z-index`      | `1000`           |
+| Property                      | Default          |
+| ----------------------------- | ---------------- |
+| `--kamu-tooltip-background`   | `#1f2937`        |
+| `--kamu-tooltip-color`        | `#fff`           |
+| `--kamu-tooltip-width`        | `max-content`    |
+| `--kamu-tooltip-max-width`    | `16rem`          |
+| `--kamu-tooltip-padding`      | `0.5rem 0.75rem` |
+| `--kamu-tooltip-radius`       | `0.5rem`         |
+| `--kamu-tooltip-shadow`       | `none`           |
+| `--kamu-tooltip-font-size`    | `0.875rem`       |
+| `--kamu-tooltip-line-height`  | `1.4`            |
+| `--kamu-tooltip-text-align`   | `start`          |
+| `--kamu-tooltip-arrow-size`   | `0.5rem`         |
+| `--kamu-tooltip-arrow-radius` | `0`              |
+| `--kamu-tooltip-duration`     | `150ms`          |
+| `--kamu-tooltip-z-index`      | `1000`           |
 
 ```css
-footer ctg-tooltip {
-  --ctg-tooltip-background: #f6f1e7;
-  --ctg-tooltip-color: #0c2233;
-  --ctg-tooltip-padding: 1rem;
-  --ctg-tooltip-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.4);
+footer kamu-tooltip {
+  --kamu-tooltip-background: #112033;
+  --kamu-tooltip-color: #e8eef1;
+  --kamu-tooltip-padding: 1rem;
+  --kamu-tooltip-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.4);
 }
 ```
 
@@ -248,13 +248,26 @@ For anything the custom properties don't cover:
 | `arrow`   | The arrow. It takes the tooltip's background. |
 
 ```css
-ctg-tooltip::part(tooltip) {
+kamu-tooltip::part(tooltip) {
   border: 1px solid #e5e7eb;
   font-family: Georgia, serif;
 }
 ```
 
 The slotted content is regular page markup, so it can be styled with your usual CSS or utility classes.
+
+## Migrating from `@ctgcode/tooltip`
+
+CTG Code is now Kamu Technology, and this package replaces `@ctgcode/tooltip`. It works the same; only the names change:
+
+| Before                       | Now                          |
+| ---------------------------- | ---------------------------- |
+| `@ctgcode/tooltip`           | `@kamutechnology/tooltip`    |
+| `<ctg-tooltip>`              | `<kamu-tooltip>`             |
+| `--ctg-tooltip-*`            | `--kamu-tooltip-*`           |
+| `CtgTooltip` (type)          | `KamuTooltip`                |
+
+In Vue, update `isCustomElement` to match `kamu-` too.
 
 ## Development
 
